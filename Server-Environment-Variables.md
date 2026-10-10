@@ -45,7 +45,7 @@ Some database integrations allow events to be handled directly by Krampus, and s
 | `KRAMPUS_EVENT_HANDLER_FULL` | n/a |  |
 | `KRAMPUS_EVENT_HANDLER_SUMMARY` | n/a |  |
 
-|	Database	| Full | Summary	|
+|	Database	| Stores Full Events | Stores Event Summaries	|
 |-----------------------|--------|----------------------|
 | Postgres | no | yes |
 | MySQL | no | yes |
