@@ -35,7 +35,7 @@ This page details the environment variables that can be used to configure the Kr
 ### Firestore-specific Environment Variables
 
 > [!IMPORTANT]
-> Krampus doesn't accept any authentication for Firestore.
+> The [Firestore library](https://docs.cloud.google.com/python/docs/reference/firestore/latest) handles authentication for Krampus.
 > It assumes you are using [Application Default Credentials](https://docs.cloud.google.com/docs/authentication/application-default-credentials).
 
 |	Environment Variable	| Default Value | Description	|
@@ -48,7 +48,7 @@ This page details the environment variables that can be used to configure the Kr
 ### Pub/Sub-specific Environment Variables
 
 > [!IMPORTANT]
-> Krampus doesn't accept any authentication for Pub/Sub.
+> The [Pub/Sub library](https://docs.cloud.google.com/python/docs/reference/pubsub/latest) handles authentication for Krampus.
 > It assumes you are using [Application Default Credentials](https://docs.cloud.google.com/docs/authentication/application-default-credentials).
 
 |	Environment Variable	| Default Value | Description	|
