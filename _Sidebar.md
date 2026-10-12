@@ -7,7 +7,7 @@
 
 # krampusclt
 - [Getting Started](krampusclt)
-- [krampusclt Command Line Arguments](krampusclt-command-line-arguments)
+- [krampusclt Command Line Arguments](krampusclt-configuration-file)
 - [krampusclt Configuration File](krampusclt-configuration-file)
 
 # Using Krampus
