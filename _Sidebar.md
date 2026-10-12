@@ -1,7 +1,7 @@
 # [Introduction](Home)
-# Server Configuration
-- [Database Support](Database-Support)
-- [Environment Variables](Server-Environment-Variables)
+# Server Configuration(Server-Configuration)
+- [Database Support](Server-Configuration#Database-Support)
+- [Environment Variables](Server-Configuration#Environment-Variables)
 # [krampusctl](krampusctl)
 - [Command Line Arguments](krampusctl#command-line-arguments)
 - [Configuration File](krampusctl#configuration-file)
