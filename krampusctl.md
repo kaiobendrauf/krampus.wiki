@@ -1,6 +1,6 @@
 [krampusctl](https://github.com/kaiobendrauf/krampus/blob/main/krampusctl.py) is a script that lets you setup and update the rules and hostconfigs stored by Krapus. 
 
-## Command Line Arguments
+# Command Line Arguments
 
 Note that only one of the following commands can be used at a time: `--apply`, `--add`, `--edit_fields`, `--edit_rows`, `--delete`, `--delete_multiple`, 
 
@@ -18,9 +18,9 @@ Note that only one of the following commands can be used at a time: `--apply`, `
 
 Note that for all commands that require a configuration file, including `--apply`, only the collections/tables used as top level keys will be affected.
 
-## Environment Variables
+# Environment Variables
 
-## Configuration Files
+# Configuration Files
 Several of the command line arguments for krampusctl require a YAML-formatted configuration file. These can be configured as follows:
 
 ### Top Level Keys
