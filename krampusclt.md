@@ -33,9 +33,10 @@ Each rule and each hostconfig is a dictionary. It contains the key and value pai
 |-----------|------|----------------|-------------|
 | any key from a santa rule/hostconfig | see santa documentation | see santa documentation | see santa documentation |
 | row_id | varies based on database implementation | no | the row_id of the data in Krampus' database |
-| targets | list of str | no | a list of targets for the rule. each string can be a machine_id, a primary_user, a primary_user_group or "all". defaults to "all" if no target is set. applied before exclusions. only targeted machines will receive the rule, unless excluded. |
-| exclusions | list of str | no | f exclusions for the rule. each string can be a machine_id, a primary_user, a primary_user_group or "all". applied after targets. excluded machines will not receive the rule, even if targeted.  |
+| targets | list of str | no | a list of targets for the rule/hostconfig. each string can be a machine_id, a primary_user, a primary_user_group or "all". defaults to "all" if no target is set. applied before exclusions. only targeted machines will receive the rule/hostconfig, unless excluded. |
+| exclusions | list of str | no | a list of exclusions for the rule/hostconfig. each string can be a machine_id, a primary_user, a primary_user_group or "all". applied after targets. excluded machines will not receive the rule/hostconfig, even if targeted.  |
 
-Note that targets are applied before exclusions, so if a machine is targeted (eg because all computers are targeted) and also excluded (eg by machine_id), the rule will not be sent to this machine.
+Note that targets are applied before exclusions, so if a machine is targeted (eg because all computers are targeted) and also excluded (eg by machine_id), the rule/hostconfig will not be sent to this machine.
+Each machine can only receive one hostconfig per sync, so should only be targeted (and not excluded) once across all hostconfigs.
 
 
