@@ -57,7 +57,7 @@ This page details the environment variables that can be used to configure the Kr
 | `PUB_SUB_TOPIC_ID` | n/a | Google Cloud Pub/Sub topic name to forward client events to. Defaults to empty. |
 | `PUB_SUB_PROJ_ID` | n/a | Name of the Google Cloud project that your Pub/Sub topic is in. |
 
-### Database Event Handling-specifc Environment Variables
+### Database Event Handling-specific Environment Variables
 Some database integrations allow events to be handled directly by Krampus, and stored in the existing database. 
 |	Environment Variable	| Default Value | Description	|
 |-----------------------|--------|----------------------|
