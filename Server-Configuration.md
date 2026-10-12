@@ -1,7 +1,16 @@
+# Database Support
+Krampus supports a handful of database backends, and you can also extend backend support with your own module. 
+The databases supported by this repository are as follows:
+
+| Name | Version (tested on) |
+| ---- | ------------------- |
+| Postgres | 18 |
+| MySQL | 8.4 |
+| Google Cloud Firestore | n/a |
+
+
 # Environment Variables
 This section details the environment variables that can be used to configure the Krampus server at runtime.
-
-
 ## General Environment Variables
 |	Environment Variable	| Default Value | Description	|
 |-----------------------|--------|----------------------|
@@ -72,13 +81,3 @@ The below table summarises which database backends support storing which kinds o
 | MySQL | no | yes |
 | Firestore | yes | yes |
 
-
-# Database Support
-Krampus supports a handful of database backends, and you can also extend backend support with your own module. 
-The databases supported by this repository are as follows:
-
-| Name | Version (tested on) |
-| ---- | ------------------- |
-| Postgres | 18 |
-| MySQL | 8.4 |
-| Google Cloud Firestore | n/a |
