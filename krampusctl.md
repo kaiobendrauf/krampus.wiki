@@ -6,7 +6,7 @@ Note that only one of the following commands can be used at a time: `--apply`, `
 
 |	Name	| Alias | Type | Default Value | Description	|
 |-----------|------|------|----------------|-------------|
-|`--apply` | '-a' | str | n/a | Path to configuration file containing rules and/or hostconfigs. This file will be applied to the database so that the database will contain data exactly matching this file.|
+|`--apply` | '-a' | str | n/a | Path to configuration file containing rules and/or hostconfigs. For each top level key in this file, the data will be applied to the database so that the relevant table/collection in the database will contain data exactly matching this file.|
 |`--add` | n/a | str | n/a | Path to configuration file containing rules and/or hostconfigs. All rules/hostconfigs from this file will be added to the database. Assumes no conflict for any given `row_id`.|
 |`--edit_fields` | n/a | str | n/a | Path to configuration file containing (potentially incomplete) rules and/or hostconfigs. All given rules and hostconfigs must contain a `row_id`. Updates the given fields at that `row_id`.|
 |`--edit_rows` | n/a | str | n/a | Path to configuration file containing rules and/or hostconfigs. All given rules and hostconfigs must contain a `row_id`. Updates the given row at the specified `row_id`.|
@@ -15,6 +15,8 @@ Note that only one of the following commands can be used at a time: `--apply`, `
 |`--limit` | '-l' | int | 50 | Determines the max batch size when reading from the Krampus database. Relevant for `--apply` and `--output` commands.|
 |`--output_yaml` | '-o' | str | n/a | A path to write the contents of the `rules` and `hostconfigs` databases into. Will run after applying any other commands.|
 |`--server` | `-s` | str | http://0.0.0.0:8000 | Krampus server url. |
+
+Note that for all commands that require a configuration file, including `--apply`, only the collections/tables used as top level keys will be affected.
 
 ## Environment Variables
 
