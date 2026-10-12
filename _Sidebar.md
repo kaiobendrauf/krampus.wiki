@@ -9,5 +9,3 @@
 - [Postgres](Example-Configurations#Postgres)
 - [MySQL](Example-Configurations#MySQL)
 - [Firestore](Example-Configurations#Firestore)
-
-#[Example Configurations](Using-Krampus)
