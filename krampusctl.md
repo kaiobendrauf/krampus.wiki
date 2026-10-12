@@ -1,4 +1,4 @@
-[krampusclt](https://github.com/kaiobendrauf/krampus/blob/main/krampusctl.py) is a script that lets you setup and update the rules and hostconfigs stored by Krapus. 
+[krampusctl](https://github.com/kaiobendrauf/krampus/blob/main/krampusctl.py) is a script that lets you setup and update the rules and hostconfigs stored by Krapus. 
 
 ## Command Line Arguments
 
@@ -19,7 +19,7 @@ Note that only one of the following commands can be used at a time: `--apply`, `
 ## Environment Variables
 
 ## Configuration Files
-Several of the command line arguments for krampusclt require a YAML-formatted configuration file. These can be configured as follows:
+Several of the command line arguments for krampusctl require a YAML-formatted configuration file. These can be configured as follows:
 
 ### Top Level Keys
 |	Name	| Type | Required | Description	|
