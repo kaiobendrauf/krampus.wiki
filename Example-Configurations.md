@@ -1,4 +1,4 @@
-## Using Krampus
+# Using Krampus
 We've provided some example configurations to get you going with a simple local development environment for Krampus.
 To use these, you'll need a local copy of the repository, and Docker installed.
 
@@ -9,7 +9,7 @@ To use these, you'll need a local copy of the repository, and Docker installed.
 > [!IMPORTANT]
 > None of these setups handle TLS termination, which you'll need to set up before pointing a test Santa client at them.
 
-### Postgres
+## Postgres
 This setup gives you:
 - An instance of Krampus
 - A Postgres database instance as the backend
@@ -50,7 +50,7 @@ volumes:
   local_pgdata:
 ```
 
-### MySQL
+## MySQL
 This setup gives you:
 - An instance of Krampus
 - A MySQL database instance as the backend
@@ -91,7 +91,7 @@ volumes:
   local_mysqldata:
 ```
 
-### Firestore
+## Firestore
 This setup gives you an instance of Krampus, backed by a Firestore database named `krampus` in a GCP project named `my-test-project`.
 
 You should supply your own Firestore database name, GCP project name, and a Service Account key for a Service Account with (at least) `roles/datastore.user` in your GCP project.
