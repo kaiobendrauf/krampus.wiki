@@ -27,26 +27,15 @@ Several of the command line arguments for krampusclt require a YAML-formatted co
 | rules | list | no | a list of rules |
 | hostconfigs | list | no | a list of hostconfigs |
 
-### rules
-Each rule is a dictionary that contains the following:
+### rules and hostconfigs
+Each rule and each hostconfig is a dictionary. It contains the key and value pairs of a santa rule / hostconfig, with three additional optional keys.
 |	Name	| Type | Required | Description	|
 |-----------|------|----------------|-------------|
-| any key from a santa rule | see santa documentation | see santa documentation | see santa documentation |
+| any key from a santa rule/hostconfig | see santa documentation | see santa documentation | see santa documentation |
 | row_id | varies based on database implementation | no | the row_id of the data in Krampus' database |
 | targets | list of str | no | a list of targets for the rule. each string can be a machine_id, a primary_user, a primary_user_group or "all". defaults to "all" if no target is set. applied before exclusions. only targeted machines will receive the rule, unless excluded. |
 | exclusions | list of str | no | f exclusions for the rule. each string can be a machine_id, a primary_user, a primary_user_group or "all". applied after targets. excluded machines will not receive the rule, even if targeted.  |
 
 Note that targets are applied before exclusions, so if a machine is targeted (eg because all computers are targeted) and also excluded (eg by machine_id), the rule will not be sent to this machine.
 
-### hostconfigs
-Each hostconfig is a dictionary that contains the following:
-
-|	Name	| Type | Required | Description	|
-|-----------|------|----------------|-------------|
-| any key from a santa hostconfig | see santa documentation | see santa documentation | see santa documentation |
-| row_id | varies based on database implementation | no | the row_id of the data in Krampus' database |
-| targets | list of strings | no | a list of targets for the rule. each string can be a machine_id, a primary_user, a primary_user_group or "all". defaults to "all" if no target is set. applied before exclusions. only targeted machines will receive the rule, unless excluded. |
-| exclusions | list of strings | no | f exclusions for the rule. each string can be a machine_id, a primary_user, a primary_user_group or "all". applied after targets. excluded machines will not receive the rule, even if targeted.  |
-
-Note that targets are applied before exclusions, so if a machine is targeted (eg because all computers are targeted) and also excluded (eg by machine_id), the rule will not be sent to this machine.
 
