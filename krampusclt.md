@@ -31,14 +31,15 @@ Several of the command line arguments for krampusclt require a YAML-formatted co
 Each rule is a dictionary that contains the following:
 |	Name	| Type | Required | Description	|
 |-----------|------|----------------|-------------|
-| identifier | str | yes | see santa's rule documentation |
+| any key from a santa rule | see santa documentation | see santa documentation | see santa documentation |
+<!-- | identifier | str | yes | see santa's rule documentation |
 | policy | str | yes | see santa's rule documentation  |
 | rule_type | str | yes | see santa's rule documentation  |
 | custom_msg | str | no | see santa's rule documentation  |
 | custom_msg | str | no | see santa's rule documentation  |
 | custom_url | str | no | see santa's rule documentation  |
 | notification_app_name | str | no | see santa's rule documentation  |
-| cel_expr | str | if `rule_type` is "CEL" | see santa's rule documentation  |
+| cel_expr | str | if `rule_type` is "CEL" | see santa's rule documentation  | --!>
 | row_id | varies based on database implementation | no | the row_id of the data in Krampus' database |
 | targets | list of str | no | a list of targets for the rule. each string can be a machine_id, a primary_user, a primary_user_group or "all". defaults to "all" if no target is set. applied before exclusions. only targeted machines will receive the rule, unless excluded. |
 | exclusions | list of str | no | f exclusions for the rule. each string can be a machine_id, a primary_user, a primary_user_group or "all". applied after targets. excluded machines will not receive the rule, even if targeted.  |
@@ -50,7 +51,8 @@ Each hostconfig is a dictionary that contains the following:
 
 |	Name	| Type | Required | Description	|
 |-----------|------|----------------|-------------|
-| client_mode | str | no | see santa's hostconfig documentation |
+| any key from a santa hostconfig | see santa documentation | see santa documentation | see santa documentation |
+<!-- | client_mode | str | no | see santa's hostconfig documentation |
 | batch_size | int | no | see santa's hostconfig documentation  |
 | full_sync_interval | int | no | see santa's hostconfig documentation  |
 | push_notification_full_sync_interval | int | no | see santa's hostconfig documentation  |
@@ -69,7 +71,7 @@ Each hostconfig is a dictionary that contains the following:
 | override_file_access_action | str | no | see santa's hostconfig documentation  |
 | export_configuration | str | no | see santa's hostconfig documentation  |
 | event_detail_url | str | no | see santa's hostconfig documentation  |
-| event_detail_text | str | no | see santa's hostconfig documentation  |
+| event_detail_text | str | no | see santa's hostconfig documentation  | --!>
 | row_id | varies based on database implementation | no | the row_id of the data in Krampus' database |
 | targets | list of strings | no | a list of targets for the rule. each string can be a machine_id, a primary_user, a primary_user_group or "all". defaults to "all" if no target is set. applied before exclusions. only targeted machines will receive the rule, unless excluded. |
 | exclusions | list of strings | no | f exclusions for the rule. each string can be a machine_id, a primary_user, a primary_user_group or "all". applied after targets. excluded machines will not receive the rule, even if targeted.  |
