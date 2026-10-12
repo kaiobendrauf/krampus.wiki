@@ -5,13 +5,11 @@
 - [Database Support](Database-Support)
 - [Environment Variables](Server-Environment-Variables)
 
-# krampusctl
-- [Getting Started](krampusctl)
+# [krampusctl](krampusctl)
 - [Command Line Arguments](krampusctl#command-line-arguments)
 - [Configuration File](krampusctl#configuration-file)
 
-# Using Krampus
-- [Example Configurations](Example-Configurations)
-  - [Postgres](Postgres-Docker-Example)
-  - [MySQL](MySQL-Docker-Example)
-  - [Firestore](Firestore-Docker-Example)
+# [Using Krampus](Example-Configurations)
+- [Postgres](Example-Configurations#Postgres-Docker-Example)
+- [MySQL](Example-Configurations#MySQL-Docker-Example)
+- [Firestore](Example-Configurations#Firestore-Docker-Example)
