@@ -5,10 +5,10 @@
 - [Database Support](Database-Support)
 - [Environment Variables](Server-Environment-Variables)
 
-# Krampusclt
-- [Getting Started](Krampusclt)
-- [Krampusclt Command Line Arguments](Command-Line-Arguments)
-- [Krampusclt Configuration Keys](Supported-Configuration-Keys)
+# krampusclt
+- [Getting Started](krampusclt)
+- [krampusclt Command Line Arguments](krampusclt-command-line-arguments)
+- [krampusclt Configuration File](krampusclt-configuration-file)
 
 # Using Krampus
 - [Example Configurations](Example-Configurations)
