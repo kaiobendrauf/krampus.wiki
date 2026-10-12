@@ -5,7 +5,7 @@
 # [krampusctl](krampusctl)
 - [Command Line Arguments](krampusctl#command-line-arguments)
 - [Configuration File](krampusctl#configuration-file)
-# [Using Krampus](Example-Configurations)
+# [Example Configurations](Example-Configurations)
 - [Postgres](Example-Configurations#Postgres)
 - [MySQL](Example-Configurations#MySQL)
 - [Firestore](Example-Configurations#Firestore)
