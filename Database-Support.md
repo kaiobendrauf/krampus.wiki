@@ -1,8 +1,8 @@
-## Server Environment Variables
-This page details the environment variables that can be used to configure the Krampus server at runtime.
+# Environment Variables
+This section details the environment variables that can be used to configure the Krampus server at runtime.
 
 
-### General Environment Variables
+## General Environment Variables
 |	Environment Variable	| Default Value | Description	|
 |-----------------------|--------|----------------------|
 | `SYNC_SECRET` | n/a | A secret string that clients must provide as the value for the `Krampus-Auth` HTTP header. If unset, no authentication is required for syncing. |
@@ -13,7 +13,7 @@ This page details the environment variables that can be used to configure the Kr
 
 
 
-### Database Environment Variables
+## Database Environment Variables
 
 ### Postgres-specific Environment Variables
 |	Environment Variable	| Default Value | Description	|
@@ -73,7 +73,7 @@ The below table summarises which database backends support storing which kinds o
 | Firestore | yes | yes |
 
 
-## Database Support
+# Database Support
 Krampus supports a handful of database backends, and you can also extend backend support with your own module. 
 The databases supported by this repository are as follows:
 
