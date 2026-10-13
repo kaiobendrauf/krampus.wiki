@@ -65,19 +65,3 @@ This section details the environment variables that can be used to configure the
 |-----------------------|--------|----------------------|
 | `PUB_SUB_TOPIC_ID` | n/a | Google Cloud Pub/Sub topic name to forward client events to. Defaults to empty. |
 | `PUB_SUB_PROJ_ID` | n/a | Name of the Google Cloud project that your Pub/Sub topic is in. |
-
-### Database Event Handling-specific Environment Variables
-Some database integrations allow events to be handled directly by Krampus, and stored in the existing database. 
-|	Environment Variable	| Default Value | Description	|
-|-----------------------|--------|----------------------|
-| `KRAMPUS_EVENT_HANDLER_FULL` | n/a | Whether or not to store a full event in the events table. Full events are quite large - only store these if you intend to process them. |
-| `KRAMPUS_EVENT_HANDLER_SUMMARY` | n/a | Whether or not to store a summary of the event in the events table. |
-
-The below table summarises which database backends support storing which kinds of event summaries:
-
-|	Database	| Stores Full Events | Stores Event Summaries	|
-|-----------------------|--------|----------------------|
-| Postgres | no | yes |
-| MySQL | no | yes |
-| Firestore | yes | yes |
-
