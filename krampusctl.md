@@ -16,6 +16,11 @@ Note that only one of the following commands can be used at a time: `--apply`, `
 |`--server` | `-s` | str | http://0.0.0.0:8000 | Krampus server url. |
 
 # Environment Variables
+| Name | Description |
+|------|-------------|
+| `CTL_SECRET` | If you've set `CTL_SECRET` on the Krampus server-side in order to authenticate requests against the Krampus API, you need to provide that same secret here. The value you provide for `CTL_SECRET` is added as the value for the `Krampus-Auth` header in every request `krampusctl` sends. |
+| `AUTH_HEADER_NAME` | Specifies the name of a custom auth header to send with every `krampusctl` request. Used in conjunction with `AUTH_HEADER_VALUE` below. This can be useful if your Krampus instance is behind e.g. GCP Identity-Aware Proxy. |
+| `AUTH_HEADER_VALUE` | Specifies the value of the custom auth header you've named with `AUTH_HEADER_NAME` to send with every `krampusctl` request. |
 
 # Configuration Files
 Several of the command line arguments for krampusctl require a YAML-formatted configuration file. These can be configured as follows:
