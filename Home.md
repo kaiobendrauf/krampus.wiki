@@ -4,4 +4,4 @@ Krampus is a Python [sync server](https://northpole.dev/features/sync/) for [San
 
 This wiki contains information about setting up and running Krampus.
 
-## Getting Started
+
