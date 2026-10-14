@@ -1,4 +1,8 @@
 # Sync Protocol
+
+> [!WARNING]
+> If the rules and hostconfigs in the database do not have any targets they will **never** be sent to a machine. When using `krampusctl` to update the database, a default target of `all`is added to each rule and hostconfig if no target is given. If you populate the database without `krampusctl` this default target will have to be populated manually.
+
 ## Preflight
 
 During the preflight the client checks in with the server to tell the server:
@@ -44,7 +48,6 @@ Throughout the rule download stage, the number of rules sent to the client is re
 
 In the postflight request the client sends some data about the sync. Krampus checks that the right number of rules were received and processed by the client. Only then does it count the sync as fully complete, meaning those rules will not be sent again until a clean sync.
 
-Note! If the rules and hostconfigs in the database do not have any targets they will **never** be sent to a machine. When using `krampusctl` to update the database, a default target of `all`is added to each rule and hostconfig if no target is given. If you populate the database without `krampusctl` this default target will have to be populated manually.
 
 # Python Modules
 
