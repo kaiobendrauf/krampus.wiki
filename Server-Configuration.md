@@ -55,16 +55,22 @@ This section details the environment variables that can be used to configure the
 | `DB_NAME` | n/a | The name of the Firestore database you want to use with Krampus. |
 
 ## Authentication Environment Variables
+
 ### Secret Authentication
+
 |	Environment Variable	| Default Value | Description	|
 |-----------------------|--------|----------------------|
 | `SYNC_SECRET` | n/a | A secret string that clients must provide as the value for the `Krampus-Auth` HTTP header. |
 | `CTL_SECRET` | n/a |A secret string that `krampusctl` must provide as the value for the `Krampus-Auth` HTTP header.  |
+
 ### JWT
+
 > [!WARNING]
 > JWT is only implemented for the krampusctl api.
+
 > [!IMPORTANT]
 > Krampus uses HS256 as the algorithm to create the JWT.
+
 |	Environment Variable	| Default Value | Description	|
 |-----------------------|--------|----------------------|
 | `JWT_USERNAME` | n/a |A username for registering with Krampus to create a JWT. |
