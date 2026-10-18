@@ -17,8 +17,6 @@ This section details the environment variables that can be used to configure the
 ## General Environment Variables
 |	Environment Variable	| Default Value | Description	|
 |-----------------------|--------|----------------------|
-| `SYNC_SECRET` | n/a | A secret string that clients must provide as the value for the `Krampus-Auth` HTTP header. If unset, no authentication is required for syncing. |
-| `CTL_SECRET` | n/a |A secret string that `krampusctl` must provide as the value for the `Krampus-Auth` HTTP header. If unset, no authentication is required for updating rules via the API. |
 | `MIN_CLEAN_SYNC_DAYS` | n/a | When choosing when a host will next perform a clean sync, Krampus pick randomly selects a number of days between the minimum value, and a maximum value. This environment variable sets the minimum value. |
 | `MAX_CLEAN_SYNC_DAYS` | n/a | When choosing when a host will next perform a clean sync, Krampus pick randomly selects a number of days between the minimum value, and a maximum value. This environment variable sets the maximum value. |
 | `BATCH_SIZE` | 50 | Krampus sends rules to clients in batches, of `BATCH_SIZE` size at a time. If this environment variable is not set, Krampus will default to a batch size of 50 rules. |
@@ -55,6 +53,24 @@ This section details the environment variables that can be used to configure the
 |-----------------------|--------|----------------------|
 | `GCP_PROJ_ID` | n/a | The name of the Google Cloud project that your Firestore database is in. |
 | `DB_NAME` | n/a | The name of the Firestore database you want to use with Krampus. |
+
+## Authentication Environment Variables
+### Secret Authentication
+|	Environment Variable	| Default Value | Description	|
+|-----------------------|--------|----------------------|
+| `SYNC_SECRET` | n/a | A secret string that clients must provide as the value for the `Krampus-Auth` HTTP header. |
+| `CTL_SECRET` | n/a |A secret string that `krampusctl` must provide as the value for the `Krampus-Auth` HTTP header.  |
+### JWT
+> [!WARNING]
+> JWT is only implemented for the krampusctl api.
+> [!IMPORTANT]
+> Krampus uses HS256 as the algorithm to create the JWT.
+|	Environment Variable	| Default Value | Description	|
+|-----------------------|--------|----------------------|
+| `JWT_USERNAME` | n/a |A username for registering with Krampus to create a JWT. |
+| `JWT_PASSWORD` | n/a |A password for registering with Krampus to create a JWT. |
+| `JWT_SECRET` | n/a |A secret string used by Krampus to generate the JWT. |
+| `JWT_EXP_MIN` | 5 |How many minutes a JWT token should be valid for. |
 
 ## Event Handler Environment Variables
 
