@@ -201,7 +201,7 @@ def setup(_):
 
 ## Authentication
 
-Authentication modules authenticate requests coming to Krampus in some way. Currently only a simple header authentication is implemented, with advice for using Krampus being to handle authentication before the request reaches Krampus. The required methods for an authentication module are listed below.
+Authentication modules authenticate requests coming to Krampus in some way. Currently both JWT and a header containing a secret authentication are implemented, with advice for using Krampus being to handle authentication before the request reaches Krampus. The required methods for an authentication module are listed below.
 
 ```python
 def auth_ctl(request):
