@@ -59,7 +59,7 @@ The most important python module for Krampus is the database module. This is whe
 
 ```python
 def setup():
-    # Sets up the database object, checking that required environmental variables are found
+    # Sets up the database object, checking that environmental variables 'MYSQL_HOST', 'DB_NAME', MYSQL_USER, and MYSQL_PW are found
 
 def add(collection: str, data: dict) -> tuple[int, str]:
     '''
@@ -70,6 +70,15 @@ def add(collection: str, data: dict) -> tuple[int, str]:
     Parameters:
         collection: name of the collection to add data to
         data: data for that row in the collection
+
+    Returns:
+        int: http status code reflecting the success of the attempted action
+        str: description of action taken
+    '''
+
+def block_sync() -> tuple[int, str]:
+    '''
+    Blocks the sync while the database is edited.
 
     Returns:
         int: http status code reflecting the success of the attempted action
@@ -114,7 +123,7 @@ def edit_row(collection: str, data: dict) -> tuple[int, str]:
 
     Parameters:
         collection: name of the collection to edit
-        data: new data for that row in the collection, MUST include key 'row_id'.
+        data: new data for that row in the collection, MUST include key 'id'.
 
     Returns:
         int: http status code reflecting the success of the attempted action
@@ -124,6 +133,14 @@ def edit_row(collection: str, data: dict) -> tuple[int, str]:
 def get_last_rule_delete() -> datetime:
     # Gets the datetime the last delete action is stored, returns time of database creation if no deletion has ever occurred
 
+def is_sync_blocked() -> bool:
+    '''
+    Check whether the sync is blocked
+
+    Returns:
+        bool: whether the sync is blocked
+    '''
+    
 def lookup(collection: str, data: dict) -> list:
     '''
     Returns all rows in the collection matching the given data
@@ -135,8 +152,8 @@ def lookup(collection: str, data: dict) -> list:
     Returns:
         list: list of dicts, where every dict reflects one row in the database matching the given data
     '''
-
-def lookup_by_id(collection: str, row_id) -> dict | None:
+    
+def lookup_by_id(collection: str, row_id: str) -> dict | None:
     '''
     Returns the row in the collection matching the row id
 
@@ -184,6 +201,15 @@ def read_new_rules(date: datetime, limit: int, cursor = None) -> dict:
 
     Returns:
         dict: dict containing list of rules (key='rules') and optionally a cursor (key='cursor') if there is more data to read
+    '''
+
+def unblock_sync() -> tuple[int, str]:
+    '''
+    Unblocks the sync, as the database is no longer being edited.
+
+    Returns:
+        int: http status code reflecting the success of the attempted action
+        str: description of action taken
     '''
 ```
 
