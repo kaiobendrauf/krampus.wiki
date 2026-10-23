@@ -15,10 +15,12 @@ Usage of the krampusctl tool is described [here](krampusctl).
 ## Santa Client Setup
 The bare minimum Santa configuration profile keys you'll need to set for Krampus are as follows:
 ```plist
+<plist>
 <dict>
     <key>SyncBaseURL</key>
     <string>https://my.sync.server/</string>
 </dict>
+</plist>
 ```
 
 
