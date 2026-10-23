@@ -1,8 +1,8 @@
-[krampusctl](https://github.com/kaiobendrauf/krampus/blob/main/krampusctl.py) is a script that lets you setup and update the rules and hostconfigs stored in Krampus. 
+[krampusctl](https://github.com/kaiobendrauf/krampus/blob/main/krampusctl.py) is a script that lets you set up and update the rules and hostconfigs stored in Krampus. 
 
-Krampus' rules and hostconfigs contain all the keys expected and documented in Santa [rules](https://buf.build/northpolesec/protos/docs/main%3Asanta.sync.v1#santa.sync.v1.Rule) / [hostconfig (see preflight response in documentation)](https://buf.build/northpolesec/protos/docs/main%3Asanta.sync.v1#santa.sync.v1.PreflightResponse). Additionally they include a `row_id` key, a `targets` key, and an optional `exclusions` key. The `row-id` can be used to edit a specific rule. If not provided, Krampus will create a `row_id` for your rule/hostconfig, which can be fetched with the `--output_yaml` command. The `targets` and `exclusion` keys are used together to determine which rules/hostconfigs target which machines. If these keys are not present, krampusctl sets the target to `all`.
+Krampus' rules and hostconfigs contain all the keys expected and documented in the Santa [rules](https://buf.build/northpolesec/protos/docs/main%3Asanta.sync.v1#santa.sync.v1.Rule) / [hostconfig (see preflight response in documentation)](https://buf.build/northpolesec/protos/docs/main%3Asanta.sync.v1#santa.sync.v1.PreflightResponse). Additionally they include a `row_id` key, a `targets` key, and an optional `exclusions` key. The `row_id` can be used to edit a specific rule. If not provided, Krampus will create a `row_id` for your rule/hostconfig, which can be fetched with the `--output_yaml` command. The `targets` and `exclusion` keys are used together to determine which rules/hostconfigs target which machines. If these keys are not present, krampusctl sets the target to `all`.
 
-krampusctl accepts several command line arguments, to update the Krampus database in several ways, including applying a specific set of data to the database, adding rows, editing rows and deleting rows. These command line arguments are described [below](krampusctl#command-line-arguments). The data for these commands are given in a YAML-formatted configuration file, the configuration for which is described in the [configuration files](krampusctl#configuration-files} section.
+krampusctl accepts several command line arguments, allowing you to update the Krampus database in several ways, including applying a specific set of data to the database, adding rows, editing rows and deleting rows. These command line arguments are described [below](krampusctl#command-line-arguments). The data for these commands are given in a YAML-formatted configuration file, the configuration for which is described in the [configuration files](krampusctl#configuration-files} section.
 
 # Command Line Arguments
 
@@ -33,7 +33,7 @@ Note that only one of the following commands can be used at a time: `--apply`, `
 
 # Environment Variables
 
-Environment variables are used by krampusctl for authentication purposes. Which environmental variables are required depends on how  Krampus is set up.
+Environment variables are used by krampusctl for authentication purposes. Which environment variables are required depends on how  Krampus is set up.
 
 | Name | Description |
 |------|-------------|
@@ -55,16 +55,17 @@ Several of the command line arguments for krampusctl require data to add/edit/re
 
 ### rules and hostconfigs
 Each rule and each hostconfig is a dictionary. It contains the key and value pairs of a Santa [rule](https://buf.build/northpolesec/protos/docs/main%3Asanta.sync.v1#santa.sync.v1.Rule) / [hostconfig (see preflight response in documentation)](https://buf.build/northpolesec/protos/docs/main%3Asanta.sync.v1#santa.sync.v1.PreflightResponse), with three additional optional keys.
+
 |	Name	| Type | Required | Description	|
 |-----------|------|----------------|-------------|
 | any key from a santa rule/hostconfig | see santa documentation | see santa documentation | see santa documentation |
-| row_id | varies based on database implementation | no | the row_id of the data in Krampus' database |
-| targets | list of str | no | a list of targets for the rule/hostconfig. each string can be a machine_id, a primary_user, a group in primary_user_groups or "all". defaults to "all" if no target is set. applied before exclusions. only targeted machines will receive the rule/hostconfig, unless excluded. |
-| exclusions | list of str | no | a list of exclusions for the rule/hostconfig. each string can be a machine_id, a primary_user, a primary_user_group or "all". applied after targets. excluded machines will not receive the rule/hostconfig, even if targeted.  |
+| `row_id` | varies based on database implementation | no | the row_id of the data in Krampus' database |
+| `targets` | list of str | no | a list of targets for the rule/hostconfig. each string can be a machine_id, a primary_user, a group in primary_user_groups or "all". defaults to "all" if no target is set. applied before exclusions. only targeted machines will receive the rule/hostconfig, unless excluded. |
+| `exclusions` | list of str | no | a list of exclusions for the rule/hostconfig. each string can be a machine_id, a primary_user, a primary_user_group or "all". applied after targets. excluded machines will not receive the rule/hostconfig, even if targeted.  |
 
-Targets are applied before exclusions, so if a machine is targeted (eg because all computers are targeted) and also excluded (eg by machine_id), the rule/hostconfig will not be sent to this machine.
+Targets are applied before exclusions, so if a machine is targeted (e.g. because all computers are targeted) and also excluded (e.g. by `machine_id`), the rule/hostconfig will not be sent to this machine.
 Each machine can only receive one hostconfig per sync, so should only be targeted (and not excluded) once across all hostconfigs.
-If multiple hostconfigs apply the hostconfig with the narrowest target will be chosen, looking first for a hostconfig targeting the machine_id, then primary_user, then one of the groups in primary_user_groups, then all.
+If multiple hostconfigs apply, the hostconfig with the narrowest target will be chosen, looking first for a hostconfig targeting the `machine_id`, then `primary_user`, then one of the groups in `primary_user_groups`, then `all`.
 
 
 
