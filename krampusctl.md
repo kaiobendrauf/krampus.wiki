@@ -1,6 +1,6 @@
 [krampusctl](https://github.com/kaiobendrauf/krampus/blob/main/krampusctl.py) is a script that lets you setup and update the rules and hostconfigs stored in Krampus. 
 
-Krampus' rules and hoastconfigs contain all the keys expected and documented by Santa. Additionally they include a `row_id` key, a `targets` key, and an optional `exclusions` key. The `row-id` can be used to edit a specific rule. If not provided, Krampus will create a `row_id` for your rule/hostconfig, which can be fetched with the `--output_yaml` command. The `targets` and `exclusion` keys are used together to determine which rules/hostconfigs target which machines. If these keys are not present, krampusctl sets the target to `all`.
+Krampus' rules and hoastconfigs contain all the keys expected and documented in Santa [rules](https://buf.build/northpolesec/protos/docs/main%3Asanta.sync.v1#santa.sync.v1.Rule) / [hostconfig (see preflight response in documentation)](https://buf.build/northpolesec/protos/docs/main%3Asanta.sync.v1#santa.sync.v1.PreflightResponse). Additionally they include a `row_id` key, a `targets` key, and an optional `exclusions` key. The `row-id` can be used to edit a specific rule. If not provided, Krampus will create a `row_id` for your rule/hostconfig, which can be fetched with the `--output_yaml` command. The `targets` and `exclusion` keys are used together to determine which rules/hostconfigs target which machines. If these keys are not present, krampusctl sets the target to `all`.
 
 krampusctl accepts several command line arguments, to update the Krampus database in several ways, including applying a specific set of data to the database, adding rows, editing rows and deleting rows. These command line arguments are described [below](krampusctl#command-line-arguments). The data for these commands are given in a YAML-formatted configuration file, the configuration for which is described in the [configuration files](krampusctl#configuration-files} section.
 
@@ -54,7 +54,7 @@ Several of the command line arguments for krampusctl require data to add/edit/re
 | hostconfigs | list | no | a list of hostconfigs |
 
 ### rules and hostconfigs
-Each rule and each hostconfig is a dictionary. It contains the key and value pairs of a santa [rule](https://buf.build/northpolesec/protos/docs/main%3Asanta.sync.v1#santa.sync.v1.Rule) / [hostconfig (see preflight response in documentation)](https://buf.build/northpolesec/protos/docs/main%3Asanta.sync.v1#santa.sync.v1.PreflightResponse), with three additional optional keys.
+Each rule and each hostconfig is a dictionary. It contains the key and value pairs of a Santa [rule](https://buf.build/northpolesec/protos/docs/main%3Asanta.sync.v1#santa.sync.v1.Rule) / [hostconfig (see preflight response in documentation)](https://buf.build/northpolesec/protos/docs/main%3Asanta.sync.v1#santa.sync.v1.PreflightResponse), with three additional optional keys.
 |	Name	| Type | Required | Description	|
 |-----------|------|----------------|-------------|
 | any key from a santa rule/hostconfig | see santa documentation | see santa documentation | see santa documentation |
