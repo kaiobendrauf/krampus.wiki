@@ -189,7 +189,7 @@ def read_new_rules(date: datetime, limit: int, cursor = None) -> dict:
 
 ## Event Handlers
 
-During the sync, Krampus receives event data. The event handler modules handle this data somehow, most likely by sending it elsewhere. Currently only Pub/Sub has been added as an event handler. The required methods for an event handler are listed below.
+During the sync, Krampus receives event data. The event handler modules handle this data somehow, most likely by sending it elsewhere. Currently Pub/Sub and use of a Webhook have been added as event handlers. The required methods for an event handler are listed below.
 
 ```python
 def send_events(data: list):
