@@ -1,61 +1,79 @@
 # Sync Protocol
 
 > [!WARNING]
-> If the rules and hostconfigs in the database do not have any targets they will **never** be sent to a machine. When using `krampusctl` to update the database, a default target of `all`is added to each rule and hostconfig if no target is given. If you populate the database without `krampusctl` this default target will have to be populated manually.
+> If the rules and hostconfigs in the database do not have any targets they will **never** be sent to a machine. When using `krampusctl` to update the database, a default target of `all` is added to each rule and hostconfig if no target is given. If you populate the database without `krampusctl`, make sure that this default target is populated manually.
 
 ## Preflight
 
-During the preflight the client checks in with the server to tell the server:
+During the preflight, the client checks in with the server to tell the server:
 
 - That this client is starting a sync
-- Information about the client and specifically summaries of what rules are on the client
-- What sync the client would like to perform
+- Information about the client and summaries of what rules are on the client
+- What sync the client expects to perform
 
-In it’s response the client optionally expects information about the host’s configuration, if any of these configurations differ from Santa’s defaults.
+In its response, the client optionally expects information from the server about the client's expected configuration, if any of these configurations differ from Santa’s defaults.
 
-Krampus ignores most of the data in the preflight, apart from looking at `request_clean_sync`, `primary_user` and `primary_user_groups`. The first of these keys allows Krampus to respect the client’s wish for a clean sync, meaning Krampus will send all rules, not just new rules. The last two rules are used to find the hostconfigs and rules that target the current machine.
+Krampus ignores most of the data in the preflight request, apart from looking at `request_clean_sync`, `primary_user` and `primary_user_groups`. The first of these keys allows Krampus to respect the clients wish for a clean sync, meaning Krampus will send all rules, not just new rules. The last two keys are used to determine the hostconfigs and rules that target the current machine.
 
 During the preflight Krampus does the following:
 
-1. Looks for a relevant hostconfig (one that targets the current machine) in it’s database, this will be sent to the client.
+1. Looks for a relevant hostconfig (one that targets the current machine) in its database. This will be sent to the client.
 2. Looks whether it has saved any data about this machine’s status in it’s database.
 3. Decides the sync type.
     1. If the client has requested a clean sync, one will be performed. 
-    2. If it has been a long time since the last clean sync, one will be performed. What is considered “too long” is defined as a random time between the environmental parameters  `MIN_CLEAN_SYNC_DAYS` and `MAX_CLEAN_SYNC_DAYS`.
-    3. If any rules have been deleted since the last clean sync, a clean sync will be performed.
-    4. If for any of the above reason, a clean sync is chosen the sync type will be `CLEAN_ALL` if this is requested by the hostconfig. Otherwise the sync type will be `CLEAN`.
+    2. If it has been a long time since the last clean sync, one will be performed. What is considered “too long” is defined as a random time between the environment variables `MIN_CLEAN_SYNC_DAYS` and `MAX_CLEAN_SYNC_DAYS`.
+    3. If any rules have been deleted since the last clean sync, a clean sync will be performed, as Santa only removes rules from its cache during a clean sync.
+    4. If for any of the above reasons a clean sync is chosen, the sync type will be `CLEAN_ALL` if this is specified in the hostconfig. Otherwise the sync type will be `CLEAN`.
     5. If no reason for a clean sync is found, Krampus checks if a recommended sync type is found in the hostconfig. If so, this is used. Otherwise the sync type is chosen to be `NORMAL`.
 4. Adds the chosen sync type to both the response to the client (the hostconfig retrieved earlier).
-5. Updates it’s own records of that machine with the sync type, `primary_user` and `primary_user_groups`.
+5. Updates its own records of that machine with the chosen sync type, `primary_user` and `primary_user_groups`.
 
 ## Event Upload
 
 The event upload is handled entirely by the modular event handler, rather than by Krampus itself. 
 
-Included in the initial release for Krampus are event handlers for Pub/Sub.
+Included in the initial release for Krampus are event handlers for Pub/Sub, and webhooks.
 
-However no event handler is required, in which case the event data is simply ignored.
+However no event handler is required to be used, in which case the event data is simply ignored.
 
 ## Rule Download
 
-The rule download firstly it takes the batch size, which default to 50, and can be set with the environmental variable `BATCH_SIZE`. Then given the sync type, which was determined in the preflight and stored in the database. With these two variables, the correct rules are retrieved from the database, parsing and returning a cursor if needed. This is done by the database module, which has one method to read from the rules database (for a `CLEAN` or `CLEAN_ALL` sync), and another to read new rules (for any other sync type). 
+The rule download first takes the batch size, which defaults to 50 (and can be set with the environment variable `BATCH_SIZE`). 
+Then it fetches the sync type (collected from during the preflight) from the database. 
+With these two variables, the correct rules are retrieved from the database, parsing and returning a cursor if needed. 
+This is done by the database module, which has one method to read from the rules database (for a `CLEAN` or `CLEAN_ALL` sync), and another to read new rules (for any other sync type). 
 
 Then the for each rule, Krampus determines wether this rule targets this machine based on it’s machine id, `primary_user`, and `primary_user_groups`.
+
+Krampus returns these rules in batches matching the batch size, along with a cursor if there are more rules left to send. 
+If the client receives a cursor, it requests another batch of rules starting at the cursor, and Krampus returns the next batch.
+This loop will continue until Krampus has no more rules to send.
 
 Throughout the rule download stage, the number of rules sent to the client is recorded and stored in Krampus’ records for that machine. This is used for the postflight.
 
 ## Postflight
 
-In the postflight request the client sends some data about the sync. Krampus checks that the right number of rules were received and processed by the client. Only then does it count the sync as fully complete, meaning those rules will not be sent again until a clean sync.
+In the postflight request, the client sends some data about the sync. 
+Krampus checks that the right number of rules were received and processed by the client. 
+Only then does it count the sync as fully complete, meaning those rules will not be sent again until a clean sync.
 
 
 # Python Modules
 
-To keep Krampus flexible for different environments and workflows, code about  authentication, the database, and event handling are written as python modules. Which authentication, database, or event handler you wish Krampus to use can be selected using environment variables. Each type of module has several required functions. These are the ones Krampus itself will use. For instance the Firestore database and MySQL database modules both have the same required functions with the same function names, same inputs, and same expected outputs. This allows Krampus to work seamlessly with whichever database is selected.
+To keep Krampus flexible for different environments and workflows, code concerning authentication, the database, and event handling are written as Python modules. 
+Which authentication, database, or event handler you want Krampus to use can be selected using environment variables. 
+Each type of module has several required functions. 
+These are the ones Krampus itself will use. 
+For instance the Firestore database and MySQL database modules both have the same required functions with the same function names, same inputs, and same expected outputs. 
+This allows Krampus to work seamlessly with whichever database is selected.
 
 ## Databases
 
-The most important python module for Krampus is the database module. This is where all of the rules Krampus is syncing is stored, as well as the host configurations and any other data Krampus needs. Currently three database modules are included in Krampus: Firestore, Postgres, and MySQL. The database modules have several required functions. These are the ones Krampus itself will use to interact with the database. The required functions are listed below.
+The most important Python module for Krampus is the database module. 
+This is where all of the rules Krampus is syncing is stored, as well as the host configurations and any other data Krampus needs. 
+Currently three database modules are included in Krampus: Firestore, Postgres, and MySQL. 
+The database modules have several required functions. 
+These are the ones Krampus itself will use to interact with the database. The required functions are listed below.
 
 ```python
 def setup():
@@ -215,7 +233,7 @@ def unblock_sync() -> tuple[int, str]:
 
 ## Event Handlers
 
-During the sync, Krampus receives event data. The event handler modules handle this data somehow, most likely by sending it elsewhere. Currently Pub/Sub and use of a Webhook have been added as event handlers. The required methods for an event handler are listed below.
+During the sync, Krampus receives event data. The event handler modules handle this data somehow, most likely by sending it elsewhere. Currently Pub/Sub and Webhooks have been added as event handlers. The required methods for an event handler are listed below.
 
 ```python
 def send_events(data: list):
@@ -227,7 +245,7 @@ def setup():
 
 ## Authentication
 
-Authentication modules authenticate requests coming to Krampus in some way. Currently both JWT and a header containing a secret authentication are implemented, with advice for using Krampus being to handle authentication before the request reaches Krampus. The required methods for an authentication module are listed below.
+Authentication modules authenticate requests coming to Krampus in some way. Currently both JWT and header authentication are implemented, with advice for using Krampus being to handle authentication before the request reaches Krampus. The required methods for an authentication module are listed below.
 
 ```python
 def auth_ctl(request):
