@@ -221,7 +221,7 @@ During the sync, Krampus receives event data. The event handler modules handle t
 def send_events(data: list):
     return 
 
-def setup(_):
+def setup():
     return
 ```
 
@@ -248,8 +248,6 @@ def register(request) -> tuple[dict, int]:
         int: http status code reflecting the success of the attempted action
     '''
 
-def setup(is_ctl: bool, data=None):
+def setup(is_ctl: bool):
     # Sets up authentication for either krampusctl or the syncs, based on the is_ctl variable
-    return
-
 ```
