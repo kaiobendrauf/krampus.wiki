@@ -77,7 +77,7 @@ These are the ones Krampus itself will use to interact with the database. The re
 
 ```python
 def setup():
-    # Sets up the database object, checking that environmental variables 'MYSQL_HOST', 'DB_NAME', MYSQL_USER, and MYSQL_PW are found
+    # Sets up the database object, checking that environment variables 'MYSQL_HOST', 'DB_NAME', MYSQL_USER, and MYSQL_PW are found
 
 def add(collection: str, data: dict) -> tuple[int, str]:
     '''
@@ -240,7 +240,7 @@ def send_events(data: list):
     # Sends events onwards to be processed
 
 def setup():
-    # Sets up event handling and checks any relevant environmental variables
+    # Sets up event handling and checks any relevant environment variables
 ```
 
 ## Authentication
