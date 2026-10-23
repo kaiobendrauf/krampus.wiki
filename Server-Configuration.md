@@ -1,6 +1,6 @@
 Krampus is a simple Santa sync server, following [Santa's sync protocol](https://northpole.dev/features/sync/). 
 
-Krampus is written with an aim for modulatiry. Its main functionality can be found in [krampus.py](https://github.com/kaiobendrauf/krampus/blob/main/krampus.py). This includes both the sync logic itself as well as all the required listeners for the sync and [krampusctl](https://github.com/kaiobendrauf/krampus/blob/main/krampusctl.py). However the database, authentication and event handling Krampus uses is all defined in different modules. So for instance, if Firestore is selected as Krampus' database, then the [db_firestore.py](https://github.com/kaiobendrauf/krampus/blob/main/dbs/db_firestore.py) module will be selected, imported and used by Krampus to store and retrieve Santa rules and hostconfigs. Which module is used is determined by which environmental variables are present. For instance the Firestore database requires a `GCP_PROJ_ID` to setup, so this database will be chosen if that environmental variable is present. This page describes first which databases are currently supported by Krampus, and then all the environmental variables Krampus requires, both for itself and for any specific chosen module. 
+Krampus is written with modularity as a focus. Its main functionality can be found in [krampus.py](https://github.com/kaiobendrauf/krampus/blob/main/krampus.py). This includes both the sync logic itself as well as all the required listeners for the sync, and [krampusctl](https://github.com/kaiobendrauf/krampus/blob/main/krampusctl.py). However the database, authentication and event handling Krampus uses is all defined in different modules. So for instance, if Firestore is selected as Krampus' database, then the [db_firestore.py](https://github.com/kaiobendrauf/krampus/blob/main/dbs/db_firestore.py) module will be selected, imported and used by Krampus to store and retrieve Santa rules and hostconfigs. Which module is used is determined by which environment variables are present. For instance the Firestore database requires a `GCP_PROJ_ID` to setup, so this database type will be chosen if that environment variable is present. This page describes first which databases are currently supported by Krampus, and then all the environment variables Krampus requires, both for itself and for any specific chosen module. 
 
 
 > [!WARNING]
@@ -70,7 +70,7 @@ Authentication for Krampus is optional. It is recommended that the Krampus is se
 |	Environment Variable	| Default Value | Description	|
 |-----------------------|--------|----------------------|
 | `SYNC_SECRET` | n/a | A secret string that clients must provide as the value for the `Krampus-Auth` HTTP header. |
-| `CTL_SECRET` | n/a |A secret string that `krampusctl` must provide as the value for the `Krampus-Auth` HTTP header.  |
+| `CTL_SECRET` | n/a | A secret string that `krampusctl` must provide as the value for the `Krampus-Auth` HTTP header.  |
 
 ### JWT
 
@@ -78,14 +78,14 @@ Authentication for Krampus is optional. It is recommended that the Krampus is se
 > JWT is only implemented for the krampusctl api.
 
 > [!IMPORTANT]
-> Krampus uses HS256 as the algorithm to create the JWT.
+> Krampus uses HS256 as the algorithm to create the JWT. This is not configurable.
 
 |	Environment Variable	| Default Value | Description	|
 |-----------------------|--------|----------------------|
-| `JWT_USERNAME` | n/a |A username for registering with Krampus to create a JWT. |
-| `JWT_PASSWORD` | n/a |A password for registering with Krampus to create a JWT. |
-| `JWT_SECRET` | n/a |A secret string used by Krampus to generate the JWT. |
-| `JWT_EXP_MIN` | 5 |How many minutes a JWT token should be valid for. |
+| `JWT_USERNAME` | n/a | A username for registering with Krampus to create a JWT. |
+| `JWT_PASSWORD` | n/a | A password for registering with Krampus to create a JWT. |
+| `JWT_SECRET` | n/a | A secret string used by Krampus to generate the JWT. |
+| `JWT_EXP_MIN` | 5 | How many minutes a JWT token should be valid for. |
 
 ## Event Handler Environment Variables
 
