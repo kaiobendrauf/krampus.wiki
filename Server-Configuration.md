@@ -1,3 +1,8 @@
+Krampus is a simple Santa sync server, following [Santa's sync protocol](https://northpole.dev/features/sync/). 
+
+Krampus is written with an aim for modulatiry. Its main functionality can be found in [krampus.py](https://github.com/kaiobendrauf/krampus/blob/main/krampus.py). This includes both the sync logic itself as well as all the required listeners for the sync and [krampusctl](https://github.com/kaiobendrauf/krampus/blob/main/krampusctl.py). However the database, authentication and event handling Krampus uses is all defined in different modules. So for instance, if Firestore is selected as Krampus' database, then the [db_firestore.py](https://github.com/kaiobendrauf/krampus/blob/main/dbs/db_firestore.py) module will be selected, imported and used by Krampus to store and retrieve Santa rules and hostconfigs. Which module is used is determined by which environmental variables are present. For instance the Firestore database requires a `GCP_PROJ_ID` to setup, so this database will be chosen if that environmental variable is present. This page describes first which databases are currently supported by Krampus, and then all the environmental variables Krampus requires, both for itself and for any specific chosen module. 
+
+
 > [!WARNING]
 > If the rules and hostconfigs in the database do not have any targets they will **never** be sent to a machine. When using `krampusctl` to update the database, a default target of `all`is added to each rule and hostconfig if no target is given. If you populate the database without `krampusctl` this default target must be populated manually.
 
@@ -24,6 +29,8 @@ This section details the environment variables that can be used to configure the
 
 
 ## Database Environment Variables
+
+Krampus requires a database to function, so all the environment variables for one of these databases must be present.
 
 ### Postgres-specific Environment Variables
 |	Environment Variable	| Default Value | Description	|
@@ -56,6 +63,8 @@ This section details the environment variables that can be used to configure the
 
 ## Authentication Environment Variables
 
+Authentication for Krampus is optional. It is recommended that the Krampus is set up in an environment that already required authentication and a secure connection. Krampus' authentication functionality is considered additional protection and should not be the sole authentication method used.
+
 ### Secret Authentication
 
 |	Environment Variable	| Default Value | Description	|
@@ -80,6 +89,8 @@ This section details the environment variables that can be used to configure the
 
 ## Event Handler Environment Variables
 
+Event handling is optional, if no event handler is selected, events uploaded from the sync will simply be ignored.
+
 ### Pub/Sub-specific Environment Variables
 
 > [!IMPORTANT]
@@ -90,3 +101,10 @@ This section details the environment variables that can be used to configure the
 |-----------------------|--------|----------------------|
 | `PUB_SUB_TOPIC_ID` | n/a | Google Cloud Pub/Sub topic name to forward client events to. Defaults to empty. |
 | `PUB_SUB_PROJ_ID` | n/a | Name of the Google Cloud project that your Pub/Sub topic is in. |
+
+### Webhook-specific Environment Variables
+
+|	Environment Variable	| Default Value | Description	|
+|-----------------------|--------|----------------------|
+| `WEBHOOK_URL` | n/a | The url events should get sent to. |
+
