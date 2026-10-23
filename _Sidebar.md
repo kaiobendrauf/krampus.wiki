@@ -1,4 +1,5 @@
 # [Introduction](Home)
+- [Getting Started](Home#getting-started)
 # [Server Configuration](Server-Configuration)
 - [Database Support](Server-Configuration#Database-Support)
 - [Environment Variables](Server-Configuration#Environment-Variables)
