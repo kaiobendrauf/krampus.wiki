@@ -59,7 +59,7 @@ The most important python module for Krampus is the database module. This is whe
 
 ```python
 def setup():
-    # Sets up the database object, checking that environmental variables 'MYSQL_HOST', 'DB_NAME', MYSQL_USER, and MYSQL_PW are found
+    # Sets up the database object, checking that required environmental variables are found
 
 def add(collection: str, data: dict) -> tuple[int, str]:
     '''
