@@ -1,5 +1,5 @@
 > [!WARNING]
-> If the rules and hostconfigs in the database do not have any targets they will **never** be sent to a machine. When using `krampusctl` to update the database, a default target of `all`is added to each rule and hostconfig if no target is given. If you populate the database without `krampusctl` this default target will have to be populated manually.
+> If the rules and hostconfigs in the database do not have any targets they will **never** be sent to a machine. When using `krampusctl` to update the database, a default target of `all`is added to each rule and hostconfig if no target is given. If you populate the database without `krampusctl` this default target must be populated manually.
 
 # Database Support
 Krampus supports a handful of database backends, and you can also extend backend support with your own module. 
