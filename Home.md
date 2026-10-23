@@ -21,5 +21,18 @@ The bare minimum Santa configuration profile keys you'll need to set for Krampus
 </dict>
 ```
 
-
-
+However, this assumes that you have no authentication set up, and that you're also not passing the machine owner through to Krampus.
+A more complete setup (with a machine owner variable pushed from your MDM, and Krampus sync authentication) looks like this:
+```xml
+<dict>
+    <key>MachineOwner</key>
+    <string>$USERNAME</string>
+    <key>SyncBaseURL</key>
+    <string>https://my.sync.server/</string>
+    <key>SyncExtraHeaders</key>
+    <dict>
+        <key>Krampus-Auth</key>
+        <string>MySyncSecret</string>
+    </dict>
+</dict>
+```
