@@ -219,10 +219,10 @@ During the sync, Krampus receives event data. The event handler modules handle t
 
 ```python
 def send_events(data: list):
-    return 
+    # Sends events onwards to be processed
 
 def setup():
-    return
+    # Sets up event handling and checks any relevant environmental variables
 ```
 
 ## Authentication
