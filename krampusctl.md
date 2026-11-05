@@ -25,11 +25,11 @@ Note that only one of the following commands can be used at a time: `--apply`, `
 |`--edit_rows` | n/a | str | n/a | Path to configuration file containing rules and/or hostconfigs. All given rules and hostconfigs must contain a `row_id`. Updates the given row at the specified `row_id`.|
 |`--delete` | `-d` | str | n/a | Path to configuration file containing (potentially incomplete) rules and/or hostconfigs. For each rules/hostconfigs, a match will be found and deleted from the database. Assumes only one match will be found per rules/hostconfigs.|
 |`--delete_multiple` | n/a | str | n/a | Path to configuration file containing (potentially incomplete) rules and/or hostconfigs. For each rules/hostconfigs, all matches will be found and deleted from the database.|
-|`--is_sync_blocked` | `b` | bool | After any other commands are processed, checks whether the sync is currently blocked.|
+|`--is_sync_blocked` | `b` | bool | n/a | After any other commands are processed, checks whether the sync is currently blocked.|
 |`--limit` | '-l' | int | 50 | Determines the max batch size when reading from the Krampus database. Relevant for `--apply` and `--output` commands.|
 |`--output_yaml` | '-o' | str | n/a | A path to write the contents of the `rules` and `hostconfigs` databases into. Will run after applying any other commands.|
 |`--server` | `-s` | str | http://0.0.0.0:8000 | Krampus server url. |
-|`--unblock`| `-u` | bool | Manually unblocks the sync. Use this command with caution, if the database is blocked there was some error when trying to update the database, so it is recommended to check the database by using `--output_yaml` first, or to unblock the sync by `--apply`-ing your desired state to the database.
+|`--unblock`| `-u` | bool | n/a | Manually unblocks the sync. Use this command with caution, if the database is blocked there was some error when trying to update the database, so it is recommended to check the database by using `--output_yaml` first, or to unblock the sync by `--apply`-ing your desired state to the database.
 
 # Environment Variables
 
