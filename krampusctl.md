@@ -28,7 +28,7 @@ Note that only one of the following commands can be used at a time: `--apply`, `
 |`--is_sync_blocked` | `b` | bool | n/a | After any other commands are processed, checks whether the sync is currently blocked.|
 |`--limit` | '-l' | int | 50 | Determines the max batch size when reading from the Krampus database. Relevant for `--apply` and `--output` commands.|
 |`--output_yaml` | '-o' | str | n/a | A path to write the contents of the `rules` and `hostconfigs` databases into. Will run after applying any other commands.|
-|`--server` | `-s` | str | http://0.0.0.0:8000 | Krampus server url. |
+|`--server` | `-s` | str | http://127.0.0.1:8000 | Krampus server url. |
 |`--unblock`| `-u` | bool | n/a | Manually unblocks the sync. Use this command with caution, if the database is blocked there was some error when trying to update the database, so it is recommended to check the database by using `--output_yaml` first, or to unblock the sync by `--apply`-ing your desired state to the database.
 
 # Environment Variables
@@ -43,7 +43,7 @@ Which environment variables are required depends on how Krampus is set up.
 | `AUTH_HEADER_VALUE` | Specifies the value of the custom auth header you've named with `AUTH_HEADER_NAME` to send with every `krampusctl` request. |
 |`JWT_USERNAME` | If Krampus uses JWT for authentication, krampusctl needs to login to authenticate. This is the required username. |
 |`JWT_PASSWORD` | If Krampus uses JWT for authentication, krampusctl needs to login to authenticate. This is the required password. |
-| `KRAMPUSCTL_SERVER_URL` | Can be used instead of the `--server` CLI argument to specify the URL for the target Krampus server. |
+| `KRAMPUSCTL_SERVER_URL` | Can be used instead of the `--server` CLI argument to specify the URL for the target Krampus server. If both are set, the value from the `--server` CLI argument is used. |
 | `KRAMPUSCTL_LOG_LEVEL` | Allows you to specify the output logging level for krampusctl. If unset, the logging level defaults to INFO. |
 
 # Configuration Files
