@@ -1,6 +1,6 @@
 # Sync Protocol
 
-San†a's sync protocol is documented [here](https://northpole.dev/features/sync/). There are four stages to the sync: preflight, event upload, rule download and postflight. Here we describe how this protocol is implemented by Krampus.
+Santa's sync protocol is documented [here](https://northpole.dev/features/sync/). There are four stages to the sync: preflight, event upload, rule download and postflight. Here we describe how this protocol is implemented by Krampus.
 
 > [!WARNING]
 > If the rules and hostconfigs in the database do not have any targets they will **never** be sent to a machine. When using `krampusctl` to update the database, a default target of `all` is added to each rule and hostconfig if no target is given. If you populate the database without `krampusctl`, make sure that this default target is populated manually.
