@@ -19,12 +19,12 @@ Note that only one of the following commands can be used at a time: `--apply`, `
 
 |	Name	| Alias | Type | Default Value | Description	|
 |-----------|------|------|----------------|-------------|
-|`--apply` | '-a' | str | n/a | Path to configuration file containing rules and/or hostconfigs. For each top level key (which corresponds to one table/collection in the database), the data from this file will be applied so that the relevant table/collection in the database will contain data exactly matching this file.|
-|`--add` | n/a | str | n/a | Path to configuration file containing rules and/or hostconfigs. All rules/hostconfigs from this file will be added to the database. Assumes no conflict for any given `row_id`.|
-|`--edit_fields` | n/a | str | n/a | Path to configuration file containing (potentially incomplete) rules and/or hostconfigs. All given rules and hostconfigs must contain a `row_id`. Updates the given fields at that `row_id`.|
-|`--edit_rows` | n/a | str | n/a | Path to configuration file containing rules and/or hostconfigs. All given rules and hostconfigs must contain a `row_id`. Updates the given row at the specified `row_id`.|
-|`--delete` | `-d` | str | n/a | Path to configuration file containing (potentially incomplete) rules and/or hostconfigs. For each rules/hostconfigs, a match will be found and deleted from the database. Assumes only one match will be found per rules/hostconfigs.|
-|`--delete_multiple` | n/a | str | n/a | Path to configuration file containing (potentially incomplete) rules and/or hostconfigs. For each rules/hostconfigs, all matches will be found and deleted from the database.|
+|`--apply` | '-a' | str | n/a | Path to configuration file containing rules and/or hostconfigs. For each top level key (which corresponds to one table/collection in the database), the data from this file will be applied so that the relevant table/collection in the database will contain data exactly matching this file. Can be used multiple times, in which case file content will be merged before being sent to the server. |
+|`--add` | n/a | str | n/a | Path to configuration file containing rules and/or hostconfigs. All rules/hostconfigs from this file will be added to the database. Assumes no conflict for any given `row_id`. Can be used multiple times, in which case file content will be merged before being sent to the server. |
+|`--edit_fields` | n/a | str | n/a | Path to configuration file containing (potentially incomplete) rules and/or hostconfigs. All given rules and hostconfigs must contain a `row_id`. Updates the given fields at that `row_id`. Can be used multiple times, in which case file content will be merged before being sent to the server. |
+|`--edit_rows` | n/a | str | n/a | Path to configuration file containing rules and/or hostconfigs. All given rules and hostconfigs must contain a `row_id`. Updates the given row at the specified `row_id`. Can be used multiple times, in which case file content will be merged before being sent to the server. |
+|`--delete` | `-d` | str | n/a | Path to configuration file containing (potentially incomplete) rules and/or hostconfigs. For each rules/hostconfigs, a match will be found and deleted from the database. Assumes only one match will be found per rules/hostconfigs. Can be used multiple times, in which case file content will be merged before being sent to the server. |
+|`--delete_multiple` | n/a | str | n/a | Path to configuration file containing (potentially incomplete) rules and/or hostconfigs. For each rules/hostconfigs, all matches will be found and deleted from the database. Can be used multiple times, in which case file content will be merged before being sent to the server. |
 |`--is_sync_blocked` | `b` | bool | n/a | After any other commands are processed, checks whether the sync is currently blocked.|
 |`--limit` | '-l' | int | 50 | Determines the max batch size when reading from the Krampus database. Relevant for `--apply` and `--output` commands.|
 |`--output_yaml` | '-o' | str | n/a | A path to write the contents of the `rules` and `hostconfigs` databases into. Will run after applying any other commands.|
@@ -33,7 +33,8 @@ Note that only one of the following commands can be used at a time: `--apply`, `
 
 # Environment Variables
 
-Environment variables are used by krampusctl for authentication purposes. Which environment variables are required depends on how  Krampus is set up.
+Environment variables are mostly used by krampusctl for authentication purposes. 
+Which environment variables are required depends on how Krampus is set up.
 
 | Name | Description |
 |------|-------------|
@@ -42,6 +43,8 @@ Environment variables are used by krampusctl for authentication purposes. Which 
 | `AUTH_HEADER_VALUE` | Specifies the value of the custom auth header you've named with `AUTH_HEADER_NAME` to send with every `krampusctl` request. |
 |`JWT_USERNAME` | If Krampus uses JWT for authentication, krampusctl needs to login to authenticate. This is the required username. |
 |`JWT_PASSWORD` | If Krampus uses JWT for authentication, krampusctl needs to login to authenticate. This is the required password. |
+| `KRAMPUSCTL_SERVER_URL` | Can be used instead of the `--server` CLI argument to specify the URL for the target Krampus server. |
+| `KRAMPUSCTL_LOG_LEVEL` | Allows you to specify the output logging level for krampusctl. If unset, the logging level defaults to INFO. |
 
 # Configuration Files
 
