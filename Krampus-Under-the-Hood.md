@@ -1,5 +1,7 @@
 # Sync Protocol
 
+San†a's sync protocol is documented [here](https://northpole.dev/features/sync/). There are four stages to the sync: preflight, event upload, rule download and postflight. Here we describe how this protocol is implemented by Krampus, in order to summarise what exactly Krampus does during each stage of the sync.
+
 > [!WARNING]
 > If the rules and hostconfigs in the database do not have any targets they will **never** be sent to a machine. When using `krampusctl` to update the database, a default target of `all` is added to each rule and hostconfig if no target is given. If you populate the database without `krampusctl`, make sure that this default target is populated manually.
 
@@ -17,7 +19,7 @@ Krampus ignores most of the data in the preflight request, apart from looking at
 
 During the preflight Krampus does the following:
 
-1. Looks for a relevant hostconfig (one that targets the current machine) in its database. This will be sent to the client.
+1. Looks for a relevant hostconfig (one that targets the current machine) in its database. This will be sent to the client. Krampus searches first for a hostconfig that targets the machine id, if none is found it searches for one that targets the primary user, then one of the primary user groups and lastly one that targets all machines. This way the hostconfig with the narrowest scope is applied.
 2. Looks whether it has saved any data about this machine’s status in it’s database.
 3. Decides the sync type.
     1. If the client has requested a clean sync, one will be performed. 
@@ -41,11 +43,11 @@ However no event handler is required to be used, in which case the event data is
 The rule download first takes the batch size, which defaults to 50 (and can be set with the environment variable `BATCH_SIZE`). 
 Then it fetches the sync type (collected from during the preflight) from the database. 
 With these two variables, the correct rules are retrieved from the database, parsing and returning a cursor if needed. 
-This is done by the database module, which has one method to read from the rules database (for a `CLEAN` or `CLEAN_ALL` sync), and another to read new rules (for any other sync type). 
+This is done by the database module, which has one method to read from the rules database (for a `CLEAN` or `CLEAN_ALL` sync), and another to read new rules (for any other sync type).
 
-Then the for each rule, Krampus determines wether this rule targets this machine based on it’s machine id, `primary_user`, and `primary_user_groups`.
+Then the for each rule, Krampus determines whether this rule targets this machine based on it’s machine id, `primary_user`, and `primary_user_groups`.
 
-Krampus returns these rules in batches matching the batch size, along with a cursor if there are more rules left to send. 
+Krampus returns these rules in batches (note that this may not match the batch size as rules may not target the current machine), along with a cursor if there are more rules left to send. 
 If the client receives a cursor, it requests another batch of rules starting at the cursor, and Krampus returns the next batch.
 This loop will continue until Krampus has no more rules to send.
 
