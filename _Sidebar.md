@@ -6,7 +6,7 @@
   - [General Environment Variables](Server-Configuration#general-environment-variables)
   - [Database Environment Variables](Server-Configuration#database-environment-variables)
     - [Postgres](Server-Configuration#postgres-specific-environment-variables)
-    - [MySQL](Server-Configuration#postgres-specific-environment-variables)
+    - [MySQL](Server-Configuration#mysql-specific-environment-variables)
     - [Firestore](Server-Configuration#firestore-specific-environment-variables)
   - [Authentication Environment Variables](Server-Configuration#authentication-environment-variables)
     - [Secret Authentication](Server-Configuration#secret-authentication)
